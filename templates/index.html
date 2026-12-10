@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Expense Tracker - Manju V R</title>
+<style>
+body{font-family:Arial;max-width:600px;margin:20px auto;padding:20px}
+input,select{padding:10px;margin:5px;width:100%}
+button{padding:10px 20px;background:#9e1b32;color:white;border:none;cursor:pointer}
+.card{border:1px solid #ddd;padding:10px;margin:10px 0;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<h2>💰 Expense Tracker</h2>
+<h3>Total Spent: ₹{{ total }}</h3>
+<form action="/add" method="POST">
+<input name="title" placeholder="Ex: Mobile Recharge" required>
+<input name="amount" type="number" placeholder="Amount" required>
+<select name="category"><option>Food</option><option>Travel</option><option>Shopping</option><option>Other</option></select>
+<button>Add Expense</button>
+</form>
+{% for e in expenses %}
+<div class="card"><span><b>{{ e['title'] }}</b> - {{ e['category'] }}</span><span>₹{{ e['amount'] }} <a href="/delete/{{ e['id'] }}">❌</a></span></div>
+{% endfor %}
+<p>Made by Manju V R | Codomax Capstone Project - Module 06</p>
+</body>
+</html>
